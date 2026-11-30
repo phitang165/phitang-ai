@@ -10,6 +10,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+        
+        
     gap: 15px;
     margin: 20px auto;
 }
@@ -21,6 +23,8 @@
     object-fit: cover;
     border-radius: 15px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
+    
 }
 
 #photoGallery img{width:180px; height:110px; object-fit:cover; margin:10px 0; border-radius:10px; flex:0 0 180px;}
@@ -479,7 +483,7 @@ const hasMemory = localStorage.getItem("memory-" + dateKey);
 
 html += '<div onclick="selectMemoryDate(' + year + ',' + month + ',' + day + ')" style="padding:7px 0;border-radius:8px;cursor:pointer;' +
     (isToday ? 'background:#7b3fc6;color:white;font-weight:bold;' : '') +
-  + day + (hasMemory ? ' 💜' : '') + '</div>';    
+    '">' + day + (hasMemory ? ' 💜' : '') + '</div>';
     }
 
     html += '</div>';
