@@ -471,14 +471,20 @@ function renderCalendar() {
             day === today.getDate() &&
             month === today.getMonth() &&
             year === today.getFullYear();
+const dateKey = year + "-" +
+    String(month + 1).padStart(2, "0") + "-" +
+    String(day).padStart(2, "0");
+const hasMemory = localStorage.getItem("memory-" + dateKey);        
+
 
 html += '<div onclick="selectMemoryDate(' + year + ',' + month + ',' + day + ')" style="padding:7px 0;border-radius:8px;cursor:pointer;' +
     (isToday ? 'background:#7b3fc6;color:white;font-weight:bold;' : '') +
-    '">' + day + '</div>';       
+  + day + (hasMemory ? ' 💜' : '') + '</div>';    
     }
 
     html += '</div>';
     document.getElementById("calendarDays").innerHTML = html;
+    
 }
 
 function changeMonth(step) {
