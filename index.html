@@ -178,6 +178,7 @@ h1 {
     <textarea id="memoryText" placeholder="Viết kỷ niệm của Phi Tang..." style="width:90%; height:65px;"></textarea>
     <br>
     <button onclick="saveMemory()">💜 Lưu kỷ niệm</button>
+    <button onclick="viewMemories()">📖 Xem kỷ niệm đã lưu</button>
 </div>      
     <div class="text">
       Nơi lưu giữ những hình ảnh đẹp,<br>
@@ -530,6 +531,25 @@ function saveMemory() {
     alert("💜 Đã lưu kỷ niệm trên máy tính!");
     renderCalendar();
 
+}
+function viewMemories() {
+    let result = "";
+
+    for (let key of Object.keys(localStorage)) {
+        if (key.startsWith("memory-")) {
+            const date = key.replace("memory-", "");
+            const content = localStorage.getItem(key);
+
+            result += "📅 " + date + "\n";
+            result += content + "\n\n";
+        }
+    }
+
+    if (result === "") {
+        alert("Phi Tang chưa có kỷ niệm nào được lưu!");
+    } else {
+        alert("💜 NHỮNG KỶ NIỆM ĐÃ LƯU\n\n" + result);
+    }
 }
 </script>
 
