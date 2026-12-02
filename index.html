@@ -12,6 +12,7 @@
     justify-content: center;
         
         
+        
     gap: 15px;
     margin: 20px auto;
 }
@@ -179,6 +180,8 @@ h1 {
     <br>
     <button onclick="saveMemory()">💜 Lưu kỷ niệm</button>
     <button onclick="viewMemories()">📖 Xem kỷ niệm đã lưu</button>
+    <div id="memoriesList" style="max-width:320px; max-height:200px; overflow-y:auto; margin:12px auto; padding:10px; background:#fff5fb; border-radius:12px; color:#7b3fc6; text-align:left;">
+</div>
 </div>      
     <div class="text">
       Nơi lưu giữ những hình ảnh đẹp,<br>
@@ -540,16 +543,19 @@ function viewMemories() {
             const date = key.replace("memory-", "");
             const content = localStorage.getItem(key);
 
-            result += "📅 " + date + "\n";
-            result += content + "\n\n";
+            result += '<div style="padding:10px; border-bottom:1px solid #eadcff;">';
+            result += '<b>📅 ' + date + '</b><br>';
+            result += content;
+            result += '</div>';
         }
     }
 
     if (result === "") {
-        alert("Phi Tang chưa có kỷ niệm nào được lưu!");
-    } else {
-        alert("💜 NHỮNG KỶ NIỆM ĐÃ LƯU\n\n" + result);
+        result = "🌷 Chưa có kỷ niệm nào được lưu!";
     }
+
+    document.getElementById("memoriesList").innerHTML =
+        "<h3>💜 Những kỷ niệm của tôi</h3>" + result;
 }
 </script>
 
