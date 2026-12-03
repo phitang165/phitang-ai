@@ -538,7 +538,7 @@ function saveMemory() {
 function viewMemories() {
     let result = "";
 
-   for (let key of Object.keys(localStorage).filter(key => key.startsWith("memory-")).sort().reverse()) {
+ for (let key of Object.keys(localStorage).filter(key => key.startsWith("memory-")).sort((a, b) => b.localeCompare(a))) { 
         if (key.startsWith("memory-")) {
             const date = key.replace("memory-", "");
             const content = localStorage.getItem(key);
