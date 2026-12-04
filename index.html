@@ -13,6 +13,7 @@
         
         
         
+        
     gap: 15px;
     margin: 20px auto;
 }
@@ -546,6 +547,7 @@ function viewMemories() {
             result += '<div style="padding:10px; border-bottom:1px solid #eadcff;">';
             result += '<b>📅 ' + date + '</b><br>';
             result += content;
+           result += '<br><button data-date="' + date + '" onclick="deleteMemory(this.dataset.date)">🗑️ Xóa</button>'; 
             result += '</div>';
         }
     }
@@ -556,6 +558,14 @@ function viewMemories() {
 
     document.getElementById("memoriesList").innerHTML =
         "<h3>💜 Những kỷ niệm của tôi</h3>" + result;
+}
+function deleteMemory(date) {
+    if (confirm("Phi Tang có chắc muốn xóa kỷ niệm ngày " + date + " không?")) {
+        localStorage.removeItem("memory-" + date);
+        renderCalendar();
+        viewMemories();
+        alert("💜 Đã xóa kỷ niệm!");
+    }
 }
 </script>
 
