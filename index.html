@@ -547,7 +547,8 @@ function viewMemories() {
             result += '<div style="padding:10px; border-bottom:1px solid #eadcff;">';
             result += '<b>📅 ' + date + '</b><br>';
             result += content;
-           result += '<br><button data-date="' + date + '" onclick="deleteMemory(this.dataset.date)">🗑️ Xóa</button>'; 
+          result += '<br><button data-date="' + date + '" onclick="editMemory(this.dataset.date)">✏️ Sửa</button>';
+            result += '<br><button data-date="' + date + '" onclick="deleteMemory(this.dataset.date)">🗑️ Xóa</button>'; 
             result += '</div>';
         }
     }
@@ -566,6 +567,22 @@ function deleteMemory(date) {
         viewMemories();
         alert("💜 Đã xóa kỷ niệm!");
     }
+}
+function editMemory(date) {
+    const content = localStorage.getItem("memory-" + date);
+
+    if (content === null) {
+        alert("Không tìm thấy kỷ niệm này!");
+        return;
+    }
+
+    document.getElementById("selectedDate").textContent =
+        "📅 Kỷ niệm ngày " + date.split("-").reverse().join("/");
+
+    const memoryText = document.getElementById("memoryText");
+    memoryText.value = content;
+    memoryText.dataset.date = date;
+    memoryText.focus();
 }
 </script>
 
