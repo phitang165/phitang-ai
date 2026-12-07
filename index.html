@@ -192,12 +192,17 @@ h1 {
     <br>
     <button onclick="saveMemory()">💜 Lưu kỷ niệm</button>
     <button onclick="viewMemories()">📖 Xem kỷ niệm đã lưu</button>
+    <input id="memorySearch" type="text"
+placeholder="🔎 Tìm kỷ niệm theo ngày hoặc nội dung..."
+oninput="viewMemories()"
+style="width:90%; padding:9px; margin:10px auto; border:1px solid #d8b8f5; border-radius:18px;">
     <div id="memoriesList" style="max-width:320px; max-height:200px; overflow-y:auto; margin:12px auto; padding:10px; background:#fff5fb; border-radius:12px; color:#7b3fc6;text-align:left; border:1px solid #eadcff; box-shadow:0 4px 12px rgba(123,63,198,0.15);">
 box-shadow:0 4px 12px rgba(123,63,198,0.15);
 </div>
 </div>      
     <div class="text">
       Nơi lưu giữ những hình ảnh đẹp,<br>
+        
       những tấm thiệp thân yêu<br>
       và những kỷ niệm đáng nhớ.
     </div>
@@ -555,6 +560,11 @@ function viewMemories() {
         if (key.startsWith("memory-")) {
             const date = key.replace("memory-", "");
             const content = localStorage.getItem(key);
+            const search = document.getElementById("memorySearch").value.toLowerCase().trim();
+
+if (!date.includes(search) && !content.toLowerCase().includes(search)) {
+  continue; 
+}
 
            result += '<div class="memory-item" style="padding:10px; border-bottom:1px solid #eadcff;">';
             result += '<b>📅 ' + date + '</b><br>';
