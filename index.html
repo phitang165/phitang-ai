@@ -14,6 +14,7 @@
         
         
         
+        
     gap: 15px;
     margin: 20px auto;
 }
@@ -149,6 +150,14 @@ h1 {
   h1 {color#7b3fc6;
     font-size: 42px;
   }
+}
+.memory-item {
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.memory-item:hover {
+    background: #f3e8ff;
 }
 </style>
 </head>
@@ -547,7 +556,7 @@ function viewMemories() {
             const date = key.replace("memory-", "");
             const content = localStorage.getItem(key);
 
-            result += '<div style="padding:10px; border-bottom:1px solid #eadcff;">';
+           result += '<div class="memory-item" style="padding:10px; border-bottom:1px solid #eadcff;">';
             result += '<b>📅 ' + date + '</b><br>';
             result += content;
           result += '<br><button data-date="' + date + '" onclick="editMemory(this.dataset.date)">✏️ Sửa</button>';
