@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+A<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
@@ -193,6 +193,10 @@ h1 {
     <br>
     <button onclick="saveMemory()">💜 Lưu kỷ niệm</button>
     <button onclick="viewMemories()">📖 Xem kỷ niệm đã lưu</button>
+<button type="button"
+onclick="document.getElementById('memorySearch').value=''; viewMemories();">
+✖ Xóa tìm kiếm
+</button>
     <input id="memorySearch" type="text"
 placeholder="🔎 Tìm kỷ niệm theo ngày hoặc nội dung..."
 oninput="viewMemories()"
