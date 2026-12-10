@@ -201,6 +201,7 @@ onclick="document.getElementById('memorySearch').value=''; viewMemories();">
 placeholder="🔎 Tìm kỷ niệm theo ngày hoặc nội dung..."
 oninput="viewMemories()"
 style="width:90%; padding:9px; margin:10px auto; border:1px solid #d8b8f5; border-radius:18px;">
+ <button onclick="backupMemories()">📥 Sao lưu kỷ niệm</button>   
     <div id="memoriesList" style="max-width:320px; max-height:200px; overflow-y:auto; margin:12px auto; padding:10px; background:#fff5fb; border-radius:12px; color:#7b3fc6;text-align:left; border:1px solid #eadcff; box-shadow:0 4px 12px rgba(123,63,198,0.15);">
 
 </div>
@@ -610,6 +611,32 @@ function editMemory(date) {
     memoryText.value = content;
     memoryText.dataset.date = date;
     memoryText.focus();
+}
+function backupMemories() {
+    const memories = {};
+
+    Object.keys(localStorage).forEach(key => {
+        if (key.startsWith("memory-")) {
+            memories[key] = localStorage.getItem(key);
+        }
+    });
+
+    if (Object.keys(memories).length === 0) {
+        alert("Chưa có kỷ niệm để sao lưu!");
+        return;
+    }
+
+    const data = JSON.stringify(memories, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "PHITANG_AI_KyNiem.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    alert("Đã tải file sao lưu kỷ niệm!");
 }
 </script>
 
